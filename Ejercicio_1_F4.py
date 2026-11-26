@@ -654,11 +654,12 @@ class  SistemaAdministrador:#Se cre la clase que administrara los datos recivido
 
     def mostrar_reservas(self):#Metodo para registrar las reservas
         if len(self.reservas) == 0: # Verifica si existen reservas creadas confirmando si la lista esta vacia utilizando len para contar el numero de elementos y compararlos con el "0"
-            print("No hay reservas registradas actualmente.")# Muestra un mensaje si la lista está vacía
+             print("No hay reservas registradas actualmente.")# Muestra un mensaje si la lista está vacía
         else:#En caso contrario
-         print("\n===== RESERVAS REGISTRADAS =====")# Muestra un título para organizar la salida
-         for reserva in self.reservas:# Recorre la lista de reservas para imprimirlas
-             reserva.mostrar_informacion() # Muestra la información de cada reserva
+          print("\n===== RESERVAS REGISTRADAS =====")# Muestra un título para organizar la salida
+          for reserva in self.reservas:# Recorre la lista de reservas para imprimirlas
+              reserva.mostrar_informacion() # Muestra la información de cada reserva
+     
     
 
     def crear_reserva(self,#Metodo para crear una reserva usando el constructor de la clase Reserva
@@ -694,19 +695,19 @@ class  SistemaAdministrador:#Se cre la clase que administrara los datos recivido
         # Si el cliente y el servicio estan registrados se continua con la reserva
         fecha_hora_fin = fecha_hora_inicio + timedelta(hours=duracion)# Calcula la fecha y hora de finalización de la nueva reserva
         for reserva in self.reservas:#Recorre las reservas existentes
-            if reserva.servicio.obtener_id() == id_servicio:  # Verifica que la reserva no se esta haciendo sobre el mismo tipo de servicio y a la misma hora
-                inicio_existente = reserva.fecha_hora_inicio #Si existe una reserva con el ingresa obtine la hora de inicio y la guarda el dato en la varible
-                fin_existente = (#Variable para guarda la hora y fecha donde termina el serivico ya existente
-                    inicio_existente +#se toma la hora de inicio
-                    timedelta(hours=reserva.duracion)#Se suma con el tiempo de duracion, calculando asi la hora de terminacion del servicio
+                if reserva.servicio.obtener_id() == id_servicio:  # Verifica que la reserva no se esta haciendo sobre el mismo tipo de servicio y a la misma hora
+                   inicio_existente = reserva.fecha_hora_inicio #Si existe una reserva con el ingresa obtine la hora de inicio y la guarda el dato en la varible
+                   fin_existente = (#Variable para guarda la hora y fecha donde termina el serivico ya existente
+                       inicio_existente +#se toma la hora de inicio
+                       timedelta(hours=reserva.duracion)#Se suma con el tiempo de duracion, calculando asi la hora de terminacion del servicio
                 ) 
-                if (fecha_hora_inicio < fin_existente and#Compara la hora de incio del nuevo servicio con la hora de terminacion del servicio en curso
-                    fecha_hora_fin > inicio_existente):#Compara la hora de terminacion del nuevo servicio y la hora de inicio del servicio en curso
-                    raise ErrorReserva(#Lanza la execio error y imprime el mensaje
+                   if (fecha_hora_inicio < fin_existente and#Compara la hora de incio del nuevo servicio con la hora de terminacion del servicio en curso
+                       fecha_hora_fin > inicio_existente):#Compara la hora de terminacion del nuevo servicio y la hora de inicio del servicio en curso
+                       raise ErrorReserva(#Lanza la execio error y imprime el mensaje
                         "El servicio ya se encuentra reservado "
                         "en ese horario."
                     )
-            nueva_reserva = Reserva(#Si la condicion no se cumple se crea el objeto Reserva y se guarda en la varible utilizando el metodo constructor de la clase Reserva
+        nueva_reserva = Reserva(#Si la condicion no se cumple se crea el objeto Reserva y se guarda en la varible utilizando el metodo constructor de la clase Reserva
                     codigo_reserva, #Codigo de la reserva
                     cliente,#Cliente
                     servicio,#Tipo de servicio
@@ -714,9 +715,9 @@ class  SistemaAdministrador:#Se cre la clase que administrara los datos recivido
                     duracion,#Duracion en horas
                     "Confirmada"#Estado de la reserva
                    )
-            self.reservas.append(nueva_reserva)# Guarda la reserva en la lista
+        self.reservas.append(nueva_reserva)# Guarda la reserva en la lista
            
-            registrar_evento("Reserva creada exitosamente.")#Ejecuta el metodo regitrar y imprime el mensaje
+        registrar_evento("Reserva creada exitosamente.")#Ejecuta el metodo regitrar y imprime el mensaje
 
     def cancelar_reserva(self, codigo_reserva):#Metodo para cancelar la reserva
           

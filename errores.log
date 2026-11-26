@@ -1,0 +1,12 @@
+2026-11-26 08:01:21,709 - INFO - Cliente registrado exitosamente.
+2026-11-26 08:02:18,935 - ERROR - time data ' 01/12/2026' does not match format '%d/%m/%Y %H:%M'
+2026-11-26 08:03:00,841 - ERROR - time data '01/12/2026' does not match format '%d/%m/%Y %H:%M'
+2026-11-26 08:11:13,705 - INFO - Cliente registrado exitosamente.
+2026-11-26 08:19:20,246 - ERROR - La opción seleccionada no es válida.
+2026-11-26 08:19:32,688 - ERROR - La opción seleccionada no es válida.
+2026-11-26 08:20:06,498 - INFO - Cliente registrado exitosamente.
+2026-11-26 08:20:46,353 - ERROR - time data '10/12/2026' does not match format '%d/%m/%Y %H:%M'
+2026-11-26 08:23:06,171 - ERROR - La opción seleccionada no es válida.
+2026-11-26 08:23:54,308 - INFO - Cliente registrado exitosamente.
+2026-11-26 08:24:22,161 - INFO - Reserva creada exitosamente.
+2026-11-26 08:26:09,301 - ERROR - La opción seleccionada no es válida.
